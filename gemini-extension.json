@@ -1,0 +1,10 @@
+{
+  "name": "nene-video-mcp",
+  "version": "1.1.0",
+  "description": "Can Claude make videos? Generate AI videos (Kling 4.0, Seedance 2.5, MiniMax H3, Gemini Omni 1.2), free preview images (3/hr per IP) & 60fps motion graphics without an API key.",
+  "mcpServers": {
+    "nene-video": {
+      "httpUrl": "https://mcp.nene.video/mcp"
+    }
+  }
+}
