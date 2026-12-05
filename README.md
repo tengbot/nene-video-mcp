@@ -1,6 +1,6 @@
 # NENE Video MCP Server (`mcp.nene.video`)
 
-**Generate AI videos (Kling 4.0, Seedance 2.5, MiniMax H3, Gemini Omni 1.2), free preview images & 60fps motion graphics inside Claude, ChatGPT & Cursor — No API key required.**
+**Can Claude make videos? Yes — connect NENE Video MCP for instant Claude Code video generation, AI video clips (Kling 4.0, Seedance 2.5, MiniMax H3, Gemini Omni 1.2), free preview images & 60fps motion graphics inside Claude, ChatGPT & Cursor — No API key required.**
 
 - **Remote MCP Endpoint:** `https://mcp.nene.video/mcp`
 - **ChatGPT Connector Endpoint:** `https://mcp.nene.video/mcp/chatgpt`
