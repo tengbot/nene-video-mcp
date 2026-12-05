@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tengbot/nene-video-mcp",
+  "title": "NENE Video \u2014 AI Videos, Free Preview Images & 60fps Motion",
+  "description": "Generate AI videos, free preview images & 60fps motion graphics in Claude & ChatGPT \u2014 No API key.",
+  "version": "1.1.0",
+  "websiteUrl": "https://nene.video/",
+  "repository": {
+    "url": "https://github.com/tengbot/nene-video-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.nene.video/mcp"
+    }
+  ]
+}
