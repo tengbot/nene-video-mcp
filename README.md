@@ -6,7 +6,7 @@
 - **ChatGPT Connector Endpoint:** `https://mcp.nene.video/mcp/chatgpt`
 - **Health Check:** `https://mcp.nene.video/health`
 - **Auth Required:** None (no API key, no login)
-- **Tools:** 4 stateless tools (`preview_motion_storyboard`, `generate_motion_snippet`, `list_nene_templates`, `generate_free_preview_image`)
+- **Tools:** 5 stateless tools (`remake_from_videomd`, `generate_free_preview_image`, `preview_motion_storyboard`, `generate_motion_snippet`, `list_nene_templates`)
 
 ---
 
@@ -88,7 +88,7 @@ In ChatGPT **Settings → Connectors → Create**:
 
 ---
 
-## Available Tools (4 Tools)
+## Available Tools (5 Tools)
 
 ### 1. `generate_free_preview_image` *(Instant Free Keyframe · 3/hr per IP)*
 
@@ -138,9 +138,48 @@ Returns a clean, self-contained **60fps HTML/CSS/JS motion-graphics snippet** re
 
 ### 4. `list_nene_templates` *(Read-Only)*
 
-Lists 10+ ready-to-use NENE Video motion-graphics and multi-model AI video templates (Kling 4.0, Seedance 2.5, MiniMax H3, Gemini Omni 1.2), daily free allowances, and one-time guest-checkout credit pack links ([Pricing](https://nene.video/pricing?utm_source=mcp)).
+Lists 10+ ready-to-use NENE Video motion-graphics and multi-model AI video templates (Kling 4.0, Seedance 2.5, MiniMax H3, Gemini Omni 1.2), free keyframe preview & 0-cr Quick Edit allowances, and pay-as-you-go $9.90+ one-time credit packs (No subscription · Credits never expire) ([Pricing](https://nene.video/pricing?utm_source=mcp)).
 
 **Parameters:** None required.
+
+---
+
+### 5. `remake_from_videomd` *(Works with `rea-video` / `VIDEO.md` · Read-Only · 0-Compute)*
+
+Turns any local **`VIDEO.md`** shot breakdown (extracted locally with open-source `rea-video`) or timeline shotlist into a structured **3-Track NENE Video One-Click Remake Plan** with zero compute cost:
+
+1. **Opening / Keyframe Shots -> Free Preview Frame:** Ready-to-run `generate_free_preview_image` prompt ($0 inside MCP) + browser preview link.
+2. **UI / Typography / Chart Shots -> 60fps HTML/CSS Snippets:** Inline self-contained 60fps HTML/CSS code ready to preview or export cleanly as 1080p MP4 / Transparent WebM on [NENE Claude Motion](https://nene.video/claude-motion?utm_source=mcp&utm_medium=readme).
+3. **Cinema / 3D / Character Shots -> Prefilled AI Video Links:** Model-matched `https://nene.video/...` deep links with your shot prompts pre-filled (**No subscription · Pay-as-you-go from $9.90 · Credits never expire · 100% auto-refund on failure**).
+
+**Parameters:**
+
+| Parameter | Type | Required | Description |
+| :--- | :--- | :---: | :--- |
+| `video_md` | `string` | **Yes** | Markdown breakdown (`VIDEO.md` from `rea-video`) or shot timeline text |
+| `brand_name` | `string` | No | Product or brand name to personalize snippets and video prompts |
+| `brand_color` | `string` | No | Hex accent color (e.g. `#F5B82E` or `#6366F1`) |
+| `preferred_model` | `string` | No | `auto`, `kling-4-0-flash`, `seedance-2-5`, `minimax-h3`, `gemini-omni-1-2-flash`, `veo-3-1`, `grok-imagine-video-1-5`, or `ai-character-swap` |
+
+---
+
+## Works with `rea-video` (`VIDEO.md` -> One-Click NENE Remake)
+
+If you reverse-engineer a reference viral video locally using [`rea-video`](https://github.com/topics/rea-video) into `VIDEO.md`, you can feed that breakdown straight into `nene-video-mcp` without writing boilerplate prompts:
+
+```text
+Take this VIDEO.md shot breakdown and call nene-video remake_from_videomd for brand "AcmeCloud" (#F5B82E):
+
+| Shot | Timecode | Type | Visual |
+| 1 | 00:00-00:02 | Keyframe Cover | Matte black AI hardware module on dark slate |
+| 2 | 00:02-00:06 | UI Dashboard 60fps | Crisp ARR counter climbing from $0 to $120K MRR |
+| 3 | 00:06-00:11 | AI Camera Orbit | Smooth 360 dolly around glowing amber chip with native stereo audio |
+```
+
+`remake_from_videomd` automatically outputs:
+- Your **$0 opening keyframe preview call** (`generate_free_preview_image`)
+- Standalone **60fps HTML/CSS motion code** for UI/stat beats
+- **Pre-filled `https://nene.video/` studio links** for cinema AI shots (No subscription · Pay-as-you-go from $9.90 · Credits never expire)
 
 ---
 
@@ -150,7 +189,7 @@ Lists 10+ ready-to-use NENE Video motion-graphics and multi-model AI video templ
 # Health check
 curl -s https://mcp.nene.video/health
 
-# List all 4 tools (Streamable HTTP JSON-RPC 2.0)
+# List all 5 tools (Streamable HTTP JSON-RPC 2.0)
 curl -s -X POST https://mcp.nene.video/mcp \
   -H "Content-Type: application/json" \
   -H "Accept: application/json, text/event-stream" \
@@ -171,3 +210,4 @@ curl -s -X POST https://mcp.nene.video/mcp \
 ## License
 
 MIT
+
